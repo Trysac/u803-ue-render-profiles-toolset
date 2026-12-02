@@ -38,9 +38,9 @@ CI against a fake `unreal` module; the in-editor check is `tests/ue_smoke.py` (s
 ## Install as a Python library
 
 ```sh
-pip install trysac-ue-render-profiles-toolset
+pip install "git+https://github.com/Trysac/u803-ue-render-profiles-toolset"
 # or
-uv add trysac-ue-render-profiles-toolset
+uv add "git+https://github.com/Trysac/u803-ue-render-profiles-toolset"
 ```
 
 Requires Python 3.11 or newer. No runtime dependencies.
