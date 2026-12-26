@@ -11,7 +11,10 @@ Tuning Unreal Engine 5.8 rendering for a target GPU means typing console variabl
 
 ## Install in Unreal Engine (the MCP toolset)
 
-1. Build the plugin: `uv run python tools/build_plugin.py` (or download the zip from a release). It
+> **Not tested inside Unreal yet.** Every test runs against a fake `unreal` module, and there is no published
+> release. Run `tests/ue_smoke.py` in the editor first, on a copy of your project.
+
+1. Build the plugin: `uv run python tools/build_plugin.py`. It
    creates `dist/RenderProfilesToolset-<version>.zip`, with the package, its CVar catalog and the
    example profiles vendored into `Content/Python/`.
 2. Unzip it into `<YourProject>/Plugins/` (you get `Plugins/RenderProfilesToolset/`).
