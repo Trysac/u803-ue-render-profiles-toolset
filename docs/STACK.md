@@ -12,7 +12,7 @@
 | pytest + pytest-cov | Test runner with branch coverage. |
 | Hypothesis (dev only, >=6.100,<7) | Property tests for merge, apply and revert, derandomized. |
 | gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | CI wrapper over the local gates; weekly dependency updates. |
+| GitHub Actions | CI wrapper over the local gates. |
 
 ## Runtime dependencies
 
