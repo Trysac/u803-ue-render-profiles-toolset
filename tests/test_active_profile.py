@@ -311,3 +311,11 @@ def test_write_record_cleans_up_on_failure(tmp_path: Path) -> None:
     blocker.write_text("file", encoding="utf-8")
     with pytest.raises(OSError):
         ap.write_record(blocker / "sub" / "active_profile.json", good_record())
+
+
+def test_schema_is_the_published_contract() -> None:
+    """The copy must stay byte-identical (LF) to the shared C2 contract."""
+    content = SCHEMA.read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(content).hexdigest() == (
+        "8b00fdd82eea7779eea23f6070f87bacb40a10f3be597dfbbdb044ebf915f14e"
+    )
