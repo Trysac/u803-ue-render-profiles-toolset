@@ -26,6 +26,7 @@ from ue_render_profiles_toolset.errors import CODE_INVALID_PROFILE, ProfileError
 ACTIVE_DIR_NAME = "RenderProfiles"
 ACTIVE_FILE_NAME = "active_profile.json"
 INITIAL = "initial"
+UNKNOWN = "unknown"
 ENGINE = "unreal"
 ENGINES = ("unreal", "unity")
 RECORD_KEYS = ("name", "engine", "platform", "values", "values_sha256", "applied_at", "source")

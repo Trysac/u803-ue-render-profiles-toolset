@@ -12,5 +12,7 @@ After a real `apply_profile` (`dry_run=False`) or `revert_last`, the toolset wri
 - The file is written to a temporary file and moved with `os.replace`, so a failure leaves the previous file intact.
 - Dry runs, failed applies and applies with mismatched read-backs write nothing, so the file can still
   name the previous profile; readers must compare `values` with the engine before trusting `name`.
+- A revert writes the profile of the previous snapshot only if the engine holds that profile's values. Otherwise
+  the name is `unknown`: snapshots survive an editor restart, console variables do not.
 - A revert to the initial state writes the name `initial` and the response says so.
 - A write failure is reported under `active_profile.warning` and never undoes applied settings.

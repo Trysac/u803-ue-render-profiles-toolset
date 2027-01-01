@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 from ue_render_profiles_toolset import active_profile as ap
-from ue_render_profiles_toolset import mcp
+from ue_render_profiles_toolset import adapter, mcp
 from ue_render_profiles_toolset.core.catalog import load_catalog, load_profiles
 from ue_render_profiles_toolset.core.profile import resolve_profile
 from ue_render_profiles_toolset.errors import ProfileError
@@ -148,6 +148,22 @@ def test_revert_to_previous_profile(engine: FakeEngine) -> None:
     assert data["active_profile"]["initial"] is False
     record = json.loads(active_file(engine).read_text(encoding="utf-8"))
     assert record["name"] == PROFILE_A
+
+
+def test_revert_after_an_editor_restart_does_not_claim_the_old_profile(engine: FakeEngine) -> None:
+    mcp.apply_profile(engine, PROFILE_A, dry_run=False, now=clock)
+    engine.values.clear()  # the snapshots are on disk, the console variables are not
+    reset_session()
+    mcp.apply_profile(engine, PROFILE_B, dry_run=False, now=clock)
+    data = json.loads(mcp.revert_last(engine, dry_run=False, now=clock))
+    assert data["active_profile"]["name"] == "unknown"
+    assert data["active_profile"]["initial"] is False
+    record = json.loads(active_file(engine).read_text(encoding="utf-8"))
+    assert record["name"] == "unknown"
+
+
+def test_a_profile_that_no_longer_exists_is_not_active(engine: FakeEngine) -> None:
+    assert adapter.profile_is_active(engine, "gone") is False
 
 
 def test_revert_dry_run_and_empty(engine: FakeEngine) -> None:

@@ -20,7 +20,7 @@ from datetime import datetime
 from typing import Any
 
 from . import adapter
-from .active_profile import INITIAL, record_active, skipped_outcome
+from .active_profile import INITIAL, UNKNOWN, record_active, skipped_outcome
 from .core.profile import Profile, load_json, profile_from_dict, resolve_profile
 from .errors import CODE_INVALID_PROFILE, ProfileError
 from .session import Session, get_session, save_session
@@ -154,7 +154,9 @@ def revert_last(ue: Any, dry_run: bool = True, now: Callable[[], datetime] | Non
     """Restore the values recorded before the last real apply (dry run by default).
 
     A real revert rewrites the active profile file with the values read back; the name is the
-    profile of the next snapshot, or ``initial`` when the initial state is restored.
+    profile of the next snapshot, ``initial`` when the initial state is restored, or ``unknown``
+    when the engine does not hold the values of that profile (snapshots outlive an editor restart,
+    console variables do not).
     """
 
     def call() -> Any:
@@ -173,6 +175,9 @@ def revert_last(ue: Any, dry_run: bool = True, now: Callable[[], datetime] | Non
             active = state.store.peek().profile
         except ProfileError:
             active = INITIAL
+        else:
+            if not adapter.profile_is_active(ue, active, _registry(ue, state)):
+                active = UNKNOWN
         outcome = record_active(ue, active, touched, SOURCE_REVERT, now)
         data["active_profile"] = outcome
         if outcome["initial"]:

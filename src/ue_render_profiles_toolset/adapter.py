@@ -321,6 +321,22 @@ def apply_profile(
     )
 
 
+def profile_is_active(ue: Any, name: str, profiles: Mapping[str, Profile] | None = None) -> bool:
+    """Tell whether the engine holds the values that applying profile ``name`` would leave.
+
+    CVars that need a restart or that this engine lacks are ignored, as ``apply_profile`` does.
+    """
+    catalog = load_catalog()
+    try:
+        resolved = resolve_profile(name, _registry(ue, profiles))
+        ensure_valid(resolved, catalog)
+    except ProfileError:
+        return False
+    current, _ = _read_names(ue, catalog, sorted(catalog.cvars))
+    plan = build_apply_plan(resolved, catalog, current, available=set(current))
+    return not find_mismatches(plan, current)
+
+
 def revert_last(
     ue: Any,
     dry_run: bool = False,
