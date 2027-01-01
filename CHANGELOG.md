@@ -14,6 +14,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The smoke test asserts the names the engine registry reports (class names, not plugin names).
+- Docs state the smoke run of 2027-01-01 in Unreal Editor 5.8.4, with its JSON in `evidence/`.
 - `revert_last` no longer names the previous profile as active when the engine does not hold its values (snapshots survive an editor restart, console variables do not); the C2 file says `unknown`.
 
 ## [0.2.0] - 2026-11-08

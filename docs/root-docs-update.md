@@ -1,20 +1,19 @@
-# Replacement text for root documents
+# Root documentation status
 
-The maintainer copies this text into `README.md`, `llms.txt` and `AGENTS.md`, which this change could not edit.
+`README.md`, `llms.txt` and `AGENTS.md` carry this text since 2027-01-01.
 
-## README.md (section Status)
+## Status
 
-Not tested inside Unreal yet. `tests/ue_smoke.py` is the in-editor smoke test. Its first step, `registry`,
-checks that `AssetIntakeTools`, `CaptureTools`, `RenderProfileTools` and `PerfProbeTools` are registered
-in the Toolset Registry and that `RenderProfileTools` has `list_profiles`, `describe_profile`,
-`snapshot_current`, `diff_profiles`, `apply_profile`, `revert_last` and `export_scalability_ini`. It also saves
-`Saved/Smoke/evidence-<repo>-<date>.json`; once a person copies such a file into `evidence/`, this section must state
-its engine version, its date and what was not tested.
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the
+four toolsets of this family installed together: 13/13 smoke steps passed
+(`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other
+operating systems, and `stat gpu` timings of `lumen-lite-6gb`.
 
-## llms.txt (line to add)
+The evidence file records commit `4166fee`, which belongs to the pull request branch; the squash
+merge gives `main` a different commit with the same source.
 
-- Engine status: Not tested inside Unreal yet; see docs/evidence.md.
+## When to change it
 
-## AGENTS.md (row for the folder map)
-
-| `evidence/` | Smoke evidence JSON copied by a person from `Saved/Smoke/` after an editor run. Never create or edit by hand. |
+After a new all-green run, copy its JSON to `evidence/`, then update the engine version, the date
+and the step count here and in the three root files. `tests/test_docs_match_evidence.py` fails when
+this file does not match the newest evidence.

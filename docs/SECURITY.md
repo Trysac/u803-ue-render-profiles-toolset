@@ -22,7 +22,7 @@
 - **Missing CVars that read as 0**: a read that fails is reported as missing, but if the engine returns 0 for an unknown CVar instead of failing, the CVar shows up only as `mismatched` after a real apply.
 - **Engine-side effects**: the library cannot tell whether a written CVar causes a crash, a driver fault or a performance regression on a given GPU. Read-only and startup CVars are skipped and reported, not verified.
 - **Catalog accuracy**: the `source` links point to section-level Epic documentation pages that have not been confirmed. The `scalability_group` mapping is declared by this catalog and must be checked against the project's `BaseScalability.ini`.
-- **Behaviour inside Unreal**: the Unreal calls and the plugin shell were exercised only against fakes in CI. They have not been run in the editor yet (see `docs/TESTING.md`).
+- **Behaviour inside Unreal**: the Unreal calls and the plugin shell were exercised against fakes in CI. The smoke run passed in Unreal Editor 5.8.4 only (`evidence/`).
 
 ## Publishing
 

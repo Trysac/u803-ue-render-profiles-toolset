@@ -1,0 +1,314 @@
+{
+  "repo": "u803-ue-render-profiles-toolset",
+  "commit": "4166fee7793e2fd7be2ed4c4a798cf1437f5176f",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "date": "2027-01-01",
+  "passed": 13,
+  "total": 13,
+  "steps": [
+    {
+      "step": "registry",
+      "ok": true,
+      "result": {
+        "summary": "all four toolsets and the seven RenderProfileTools functions registered",
+        "toolsets": [
+          "AssetIntakeTools",
+          "CaptureTools",
+          "PerfProbeTools",
+          "RenderProfileTools"
+        ]
+      },
+      "seconds": 0.005
+    },
+    {
+      "step": "api: console and paths",
+      "ok": true,
+      "result": {
+        "summary": "api names resolved",
+        "get_int": true,
+        "get_float": true,
+        "execute": true,
+        "editor_subsystem": true,
+        "config_dir": "../../../../../..<path>"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "toolset module imports",
+      "ok": true,
+      "result": {
+        "module": "render_profiles_toolset_mcp"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "list profiles",
+      "ok": true,
+      "result": {
+        "summary": "3 profiles available",
+        "profiles": [
+          {
+            "name": "balanced",
+            "extends": null,
+            "note": "example, validate on your hardware",
+            "target_hardware": "example, validate on your hardware",
+            "cvar_count": 10,
+            "source": "builtin"
+          },
+          {
+            "name": "lumen-lite-6gb",
+            "extends": "balanced",
+            "note": "example, validate on your hardware",
+            "target_hardware": "example: GPU with 6 GB of VRAM, validate on your hardware",
+            "cvar_count": 6,
+            "source": "builtin"
+          },
+          {
+            "name": "trailer-max",
+            "extends": "balanced",
+            "note": "example, validate on your hardware",
+            "target_hardware": "example: offline capture, validate on your hardware",
+            "cvar_count": 3,
+            "source": "builtin"
+          }
+        ]
+      },
+      "seconds": 0.003
+    },
+    {
+      "step": "snapshot",
+      "ok": true,
+      "result": {
+        "summary": "Read 12 cvars",
+        "values": {
+          "r.AntiAliasingMethod": 4,
+          "r.Fog": 1,
+          "r.Lumen.DiffuseIndirect.Allow": 1,
+          "r.Lumen.Reflections.Allow": 0,
+          "r.Lumen.ScreenProbeGather.DownsampleFactor": 16,
+          "r.Lumen.ScreenProbeGather.TracingOctahedronResolution": 8,
+          "r.Lumen.TraceMeshSDFs": 0,
+          "r.ScreenPercentage": 71.0,
+          "r.Shadow.Virtual.Enable": 0,
+          "r.Streaming.PoolSize": 600,
+          "sg.GlobalIlluminationQuality": 1,
+          "sg.ShadowQuality": 1
+        },
+        "missing": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "describe",
+      "ok": true,
+      "result": {
+        "summary": "lumen-lite-6gb sets 10 cvars, 1 issues",
+        "name": "lumen-lite-6gb",
+        "chain": [
+          "lumen-lite-6gb",
+          "balanced"
+        ],
+        "note": "example, validate on your hardware",
+        "target_hardware": "example: GPU with 6 GB of VRAM, validate on your hardware",
+        "cvars": {
+          "r.AntiAliasingMethod": 4,
+          "r.Fog": 1,
+          "r.Lumen.DiffuseIndirect.Allow": 1,
+          "r.Lumen.Reflections.Allow": 0,
+          "r.Lumen.TraceMeshSDFs": 0,
+          "r.ScreenPercentage": 75,
+          "r.Shadow.Virtual.Enable": 1,
+          "r.Streaming.PoolSize": 500,
+          "sg.GlobalIlluminationQuality": 1,
+          "sg.ShadowQuality": 1
+        },
+        "issues": [
+          {
+            "code": "restart_required",
+            "cvar": "r.Shadow.Virtual.Enable",
+            "message": "read-only or startup cvar: set it in config and restart",
+            "severity": "warning"
+          }
+        ]
+      },
+      "seconds": 0.001
+    },
+    {
+      "step": "diff vs current",
+      "ok": true,
+      "result": {
+        "summary": "3 cvars differ between lumen-lite-6gb and current",
+        "left": "lumen-lite-6gb",
+        "right": "current",
+        "entries": [
+          {
+            "cvar": "r.ScreenPercentage",
+            "left": 75,
+            "right": 71.0,
+            "impact": "not documented"
+          },
+          {
+            "cvar": "r.Shadow.Virtual.Enable",
+            "left": 1,
+            "right": 0,
+            "impact": "not documented"
+          },
+          {
+            "cvar": "r.Streaming.PoolSize",
+            "left": 500,
+            "right": 600,
+            "impact": "not documented"
+          }
+        ],
+        "missing": []
+      },
+      "seconds": 0.001
+    },
+    {
+      "step": "apply dry run",
+      "ok": true,
+      "result": {
+        "summary": "Dry run of lumen-lite-6gb: 9 commands planned, 0 executed",
+        "profile": "lumen-lite-6gb",
+        "dry_run": true,
+        "commands": [
+          "sg.GlobalIlluminationQuality 1",
+          "sg.ShadowQuality 1",
+          "r.AntiAliasingMethod 4",
+          "r.Fog 1",
+          "r.Lumen.DiffuseIndirect.Allow 1",
+          "r.Lumen.Reflections.Allow 0",
+          "r.Lumen.TraceMeshSDFs 0",
+          "r.ScreenPercentage 75.0",
+          "r.Streaming.PoolSize 500"
+        ],
+        "commands_executed": 0,
+        "skipped_restart": [
+          "r.Shadow.Virtual.Enable"
+        ],
+        "mismatched": [],
+        "mismatch_details": [],
+        "snapshot_id": null,
+        "missing_cvars": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "apply real",
+      "ok": true,
+      "result": {
+        "summary": "Applied lumen-lite-6gb: 9 commands executed, 0 mismatched",
+        "profile": "lumen-lite-6gb",
+        "dry_run": false,
+        "commands": [
+          "sg.GlobalIlluminationQuality 1",
+          "sg.ShadowQuality 1",
+          "r.AntiAliasingMethod 4",
+          "r.Fog 1",
+          "r.Lumen.DiffuseIndirect.Allow 1",
+          "r.Lumen.Reflections.Allow 0",
+          "r.Lumen.TraceMeshSDFs 0",
+          "r.ScreenPercentage 75.0",
+          "r.Streaming.PoolSize 500"
+        ],
+        "commands_executed": 9,
+        "skipped_restart": [
+          "r.Shadow.Virtual.Enable"
+        ],
+        "mismatched": [],
+        "mismatch_details": [],
+        "snapshot_id": 2,
+        "missing_cvars": [],
+        "persisted": true,
+        "state_file": "../../../../../..<path>",
+        "active_profile": {
+          "written": true,
+          "path": "../../../../../..<path>",
+          "name": "lumen-lite-6gb",
+          "initial": false,
+          "values_sha256": "51021e39e44b1bd367ba7e91d34596f1ba095c82f86296144d7faf309cb73fe8",
+          "warning": null
+        }
+      },
+      "seconds": 0.069
+    },
+    {
+      "step": "revert dry run",
+      "ok": true,
+      "result": {
+        "summary": "Dry run of revert: 2 commands planned, 0 executed",
+        "snapshot_id": 2,
+        "profile": "lumen-lite-6gb",
+        "dry_run": true,
+        "commands": [
+          "r.ScreenPercentage 71.0",
+          "r.Streaming.PoolSize 600"
+        ],
+        "commands_executed": 0,
+        "mismatched": [],
+        "mismatch_details": []
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "revert real",
+      "ok": true,
+      "result": {
+        "summary": "Reverted snapshot 2: 2 commands executed; active profile is initial",
+        "snapshot_id": 2,
+        "profile": "lumen-lite-6gb",
+        "dry_run": false,
+        "commands": [
+          "r.ScreenPercentage 71.0",
+          "r.Streaming.PoolSize 600"
+        ],
+        "commands_executed": 2,
+        "mismatched": [],
+        "mismatch_details": [],
+        "persisted": true,
+        "state_file": "../../../../../..<path>",
+        "active_profile": {
+          "written": true,
+          "path": "../../../../../..<path>",
+          "name": "initial",
+          "initial": true,
+          "values_sha256": "1af595bb5b8287c9010add42f1c8bd1e40159c13e5b5b039e2f4cb2bbe593eea",
+          "warning": null
+        }
+      },
+      "seconds": 0.005
+    },
+    {
+      "step": "all cvars restored",
+      "ok": true,
+      "result": {
+        "summary": "12 cvars equal to the starting snapshot"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "export ini dry run",
+      "ok": true,
+      "result": {
+        "summary": "Rendered DefaultScalability.ini with 3 levels, 0 files written",
+        "text": "; Generated by ue-render-profiles-toolset. Profiles: example, validate on your hardware. | ; Editor and packaged-game scalability differ; test in a packaged build. |  | [GlobalIlluminationQuality@0] | r.Lumen.DiffuseIndirect.Allow=1 | r.Lumen.TraceMeshSDFs=0 |  | [GlobalIlluminationQuality@1] | r.Lumen.DiffuseIndirect.Allow=1 | r.Lumen.TraceMeshSDFs=1 |  | [GlobalIlluminationQuality@2] | r.Lumen.DiffuseIndirect.Allow=1 | r.Lumen.TraceMeshSDFs=1 |  | [ReflectionQuality@0] | r.Lumen.Reflections.Allow=0 |  | [ReflectionQuality@1] | r.Lumen.Reflections.Allow=1 |  | [ReflectionQuality@2] | r.Lumen.Reflections.Allow=1 |  | [ShadowQuality@0] | r.Shadow.Virtual.Enable=1 |  | [ShadowQuality@1] | r.Shadow.Virtual.Enable=1 |  | [ShadowQuality@2] | r.Shadow.Virtual.Enable=1 |  | [TextureQuality@0] | r.Streaming.PoolSize=500 |  | [TextureQuality@1] | r.Streaming.PoolSize=1000 |  | [TextureQuality@2] | r.Streaming.PoolSize=3000 | ",
+        "levels": {
+          "Low": "lumen-lite-6gb",
+          "Medium": "balanced",
+          "High": "trailer-max"
+        },
+        "skipped_cvars": [
+          "r.AntiAliasingMethod",
+          "r.Fog",
+          "r.ScreenPercentage",
+          "sg.GlobalIlluminationQuality",
+          "sg.ShadowQuality"
+        ],
+        "dry_run": true,
+        "written": false,
+        "path": null
+      },
+      "seconds": 0.003
+    }
+  ]
+}

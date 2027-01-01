@@ -5,7 +5,7 @@ CVars are read with ``ue.SystemLibrary.get_console_variable_*_value`` and writte
 ``ue.SystemLibrary.execute_console_command``; only whitelisted ``<cvar> <number>`` commands are
 sent. Profiles come from the package data plus ``<Project>/Config/RenderProfiles/*.json`` (a project
 profile overrides a built-in one with the same name). These calls are exercised against a fake
-console in the tests, not inside Unreal.
+console in the tests and by ``tests/ue_smoke.py`` inside Unreal Editor 5.8.4.
 """
 
 from __future__ import annotations

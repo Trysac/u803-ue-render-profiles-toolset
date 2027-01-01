@@ -7,12 +7,15 @@ Versioned Unreal Engine render profiles (CVars and scalability): a pure core wit
 
 ## Problem
 
-Tuning Unreal Engine 5.8 rendering for a target GPU means typing console variables by hand, with no record, no safe revert and no link to the game's Low/Medium/High presets. This library gives agents declared, diffable, reversible profiles. The packaged example profiles are marked "example, validate on your hardware", and editor and packaged-game scalability differ. The plugin and the adapter are tested in CI against fakes; they have not yet been verified inside Unreal.
+Tuning Unreal Engine 5.8 rendering for a target GPU means typing console variables by hand, with no record, no safe revert and no link to the game's Low/Medium/High presets. This library gives agents declared, diffable, reversible profiles. The packaged example profiles are marked "example, validate on your hardware", and editor and packaged-game scalability differ. The plugin and the adapter are tested in CI against fakes and passed a smoke run inside Unreal Editor 5.8.4.
 
 ## Install in Unreal Engine (the MCP toolset)
 
-> **Not tested inside Unreal yet.** Every test runs against a fake `unreal` module, and there is no published
-> release. Run `tests/ue_smoke.py` in the editor first, on a copy of your project.
+> Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the
+> four toolsets of this family installed together: 13/13 smoke steps passed
+> (`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other
+> operating systems, and `stat gpu` timings of `lumen-lite-6gb`. There is no published release. Run
+> `tests/ue_smoke.py` on a copy of your project first.
 
 1. Build the plugin: `uv run python tools/build_plugin.py`. It
    creates `dist/RenderProfilesToolset-<version>.zip`, with the package, its CVar catalog and the
@@ -35,7 +38,7 @@ are mirrored to `<YourProject>/Saved/RenderProfilesToolset/session.json`.
 
 Requirements: Unreal Engine 5.8 with the experimental Unreal MCP and Toolset Registry plugins.
 Python only, nothing to compile. Status: the logic, the MCP layer and the plugin shell are tested in
-CI against a fake `unreal` module; the in-editor check is `tests/ue_smoke.py` (see
+CI against a fake `unreal` module; the in-editor check, passed on UE 5.8.4, is `tests/ue_smoke.py` (see
 [docs/TESTING.md](docs/TESTING.md)).
 
 ## Install as a Python library

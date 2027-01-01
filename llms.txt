@@ -1,6 +1,8 @@
 # ue-render-profiles-toolset
 
-> Versioned Unreal Engine render profiles (CVars and scalability): a pure core with profile resolution, catalog validation, diff, apply and revert plans, and a thin Unreal adapter. Python package `trysac-ue-render-profiles-toolset`, import name `ue_render_profiles_toolset`, MIT licensed, Python >= 3.11, no runtime dependencies. Ships as the Python-only Unreal MCP plugin `RenderProfilesToolset` (toolset `RenderProfileTools`). Tested in CI against fakes; not yet verified inside Unreal.
+> Versioned Unreal Engine render profiles (CVars and scalability): a pure core with profile resolution, catalog validation, diff, apply and revert plans, and a thin Unreal adapter. Python package `trysac-ue-render-profiles-toolset`, import name `ue_render_profiles_toolset`, MIT licensed, Python >= 3.11, no runtime dependencies. Ships as the Python-only Unreal MCP plugin `RenderProfilesToolset` (toolset `RenderProfileTools`). Tested in CI against fakes.
+
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the four toolsets of this family installed together: 13/13 smoke steps passed (`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other operating systems, and `stat gpu` timings of `lumen-lite-6gb`.
 
 ## Docs
 
