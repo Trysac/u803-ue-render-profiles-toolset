@@ -80,6 +80,7 @@ def test_every_mcp_function_is_a_documented_tool(shell: Any) -> None:
         assert inspect.signature(fn).return_annotation in (str, "str")
         assert "ue" not in params
         mcp_params = list(inspect.signature(getattr(mcp, name)).parameters)[1:]
+        mcp_params = [p for p in mcp_params if p != "now"]  # test-only clock injection
         assert list(params) == mcp_params, name
         for param in params.values():
             assert param.annotation in (str, bool, "str", "bool"), (name, param)
