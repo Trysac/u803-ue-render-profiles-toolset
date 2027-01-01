@@ -40,8 +40,10 @@ REQUIRED_TOOLSETS = {
 }
 
 _HEX40 = re.compile(r"^[0-9a-f]{40}$")
-_DRIVE = re.compile(r"[A-Za-z]:/[^\s',)]*")
-_UNIX = re.compile(r"(?://[^\s',)]+|/(?:Users|home|root|tmp)/[^\s',)]*)")
+# Paths may hold spaces: a quoted path ends at its quote, a bare one at its last folder and name.
+_START = r"(?:\b[A-Za-z]:/|(?<![:\w/])//|/(?:Users|home|root|tmp)/)"
+_QUOTED = re.compile(r"(?<=[\"'])" + _START + r"[^\"'\n]*")
+_BARE = re.compile(_START + r"(?:[^/<>\"'\n]*/)*[^\s<>\"']*")
 _CTRL = re.compile(r"[\x00-\x1f\x7f]")
 
 
@@ -108,10 +110,9 @@ def run_step(results, name, fn):
 
 def sanitize_text(text):
     """Remove local paths, backslashes, quotes and control characters from a string."""
-    out = text.replace("\\", "/").replace('"', "'").replace("\n", " | ")
-    out = _CTRL.sub(" ", out)
-    out = _DRIVE.sub("<path>", out)
-    return _UNIX.sub("<path>", out)
+    out = text.replace("\\", "/")
+    out = _BARE.sub("<path>", _QUOTED.sub("<path>", out))
+    return _CTRL.sub(" ", out.replace('"', "'").replace("\n", " | "))
 
 
 def sanitize(value):

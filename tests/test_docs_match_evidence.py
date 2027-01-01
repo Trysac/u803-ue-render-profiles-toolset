@@ -25,6 +25,7 @@ def check_docs(evidence: list[dict[str, Any]], docs: str, update: str) -> list[s
         steps = ev.get("steps", [])
         green = (
             bool(steps)
+            and steps[0].get("step") == "registry"
             and all(s.get("ok") is True for s in steps)
             and ev.get("passed") == ev.get("total") == len(steps)
         )
@@ -100,3 +101,9 @@ def test_failed_evidence_rejects_success_claim() -> None:
 def test_empty_steps_is_not_green() -> None:
     ev = {"engine": "5", "date": "d", "passed": 0, "total": 0, "steps": []}
     assert check_docs([ev], "all green", "")
+
+
+def test_registry_must_be_the_first_step() -> None:
+    ev = green_evidence()
+    ev["steps"].reverse()
+    assert check_docs([ev], "The toolset was tested successfully.", "")
