@@ -10,8 +10,8 @@ Every tool returns a JSON string. The first key is always `summary` (one line). 
 `unreal_error`. Mutating tools (`apply_profile`, `revert_last`, `export_scalability_ini`) default to
 `dry_run: true`: call once to see the plan, then again with `false`.
 
-The responses below come from the CI fake console; values in a real editor differ. The plugin has
-not yet been verified inside Unreal.
+The responses below come from the CI fake console; values in a real editor differ. The plugin passed
+its smoke run inside UE 5.8.4 (`evidence/`).
 
 ## Typical flow
 

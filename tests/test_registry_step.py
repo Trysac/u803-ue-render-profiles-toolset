@@ -25,10 +25,10 @@ LEAK = re.compile(r"[A-Za-z]:[\\/]|\\|/Users/|/home/")
 
 def registry(drop: str | None = None, skip_toolset: str | None = None) -> list[dict[str, Any]]:
     sets = {
-        "asset_intake.AssetIntakeToolset": ["intake"],
-        "pkg.toolsets.capture.CaptureToolset": ["shot"],
-        "render_profiles_toolset_mcp.RenderProfilesToolset": FUNCS,
-        "perf.PerfProbeToolset": ["probe"],
+        "asset_intake.AssetIntakeTools": ["intake"],
+        "pkg.toolsets.capture.CaptureTools": ["shot"],
+        "render_profiles_toolset_mcp.RenderProfileTools": FUNCS,
+        "perf.PerfProbeTools": ["probe"],
     }
     out = []
     for name, tools in sets.items():
@@ -82,11 +82,11 @@ def test_missing_function_fails_naming_it(monkeypatch: pytest.MonkeyPatch, tmp_p
     results: list[dict[str, Any]] = []
     smoke.run_step(results, "registry", lambda: smoke.check_registry(fake))
     assert results[0]["ok"] is False
-    assert "RenderProfilesToolset.apply_profile" in results[0]["result"]["error"]["message"]
+    assert "RenderProfileTools.apply_profile" in results[0]["result"]["error"]["message"]
 
 
 @pytest.mark.parametrize(
-    "missing", ["AssetIntakeToolset", "CaptureToolset", "RenderProfilesToolset", "PerfProbeToolset"]
+    "missing", ["AssetIntakeTools", "CaptureTools", "RenderProfileTools", "PerfProbeTools"]
 )
 def test_missing_toolset_fails_naming_it(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, missing: str
@@ -100,12 +100,12 @@ def test_missing_toolset_fails_naming_it(
 
 def test_unqualified_and_string_tool_names(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     reg = [
-        {"name": n, "tools": FUNCS if n == "RenderProfilesToolset" else ["x"]}
+        {"name": n, "tools": FUNCS if n == "RenderProfileTools" else ["x"]}
         for n in (
-            "AssetIntakeToolset",
-            "CaptureToolset",
-            "RenderProfilesToolset",
-            "PerfProbeToolset",
+            "AssetIntakeTools",
+            "CaptureTools",
+            "RenderProfileTools",
+            "PerfProbeTools",
         )
     ]
     reg.append({"name": 5, "tools": []})  # type: ignore[dict-item]
@@ -220,7 +220,7 @@ def test_main_continues_after_registry_failure(
     fake = fake_unreal(tmp_path, registry(drop="revert_last"))
     report, evidence, raw = run_main(monkeypatch, tmp_path, fake)
     assert report["steps"][0]["ok"] is False
-    assert "RenderProfilesToolset.revert_last" in report["steps"][0]["result"]["error"]["message"]
+    assert "RenderProfileTools.revert_last" in report["steps"][0]["result"]["error"]["message"]
     assert len(report["steps"]) > 5
     assert evidence["passed"] < evidence["total"]
     assert not LEAK.search(raw)

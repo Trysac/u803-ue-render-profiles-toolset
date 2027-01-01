@@ -5,7 +5,7 @@ CVars are read with ``ue.SystemLibrary.get_console_variable_*_value`` and writte
 ``ue.SystemLibrary.execute_console_command``; only whitelisted ``<cvar> <number>`` commands are
 sent. Profiles come from the package data plus ``<Project>/Config/RenderProfiles/*.json`` (a project
 profile overrides a built-in one with the same name). These calls are exercised against a fake
-console in the tests, not inside Unreal.
+console in the tests and by ``tests/ue_smoke.py`` inside Unreal Editor 5.8.4.
 """
 
 from __future__ import annotations
@@ -319,6 +319,22 @@ def apply_profile(
         snapshot_id=snapshot.snapshot_id,
         missing_cvars=plan.skipped_missing,
     )
+
+
+def profile_is_active(ue: Any, name: str, profiles: Mapping[str, Profile] | None = None) -> bool:
+    """Tell whether the engine holds the values that applying profile ``name`` would leave.
+
+    CVars that need a restart or that this engine lacks are ignored, as ``apply_profile`` does.
+    """
+    catalog = load_catalog()
+    try:
+        resolved = resolve_profile(name, _registry(ue, profiles))
+        ensure_valid(resolved, catalog)
+    except ProfileError:
+        return False
+    current, _ = _read_names(ue, catalog, sorted(catalog.cvars))
+    plan = build_apply_plan(resolved, catalog, current, available=set(current))
+    return not find_mismatches(plan, current)
 
 
 def revert_last(
