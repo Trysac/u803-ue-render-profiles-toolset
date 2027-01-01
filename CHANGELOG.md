@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Write the C2 `active-render-profile.v1` file (`Saved/RenderProfiles/active_profile.json`) atomically after a real `apply_profile` or `revert_last`, with read-back values and a `values_sha256` hash.
+
+
 ## [0.2.0] - 2026-11-08
 
 ### Added

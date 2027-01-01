@@ -8,6 +8,7 @@ the agent: they come back as ``{"summary": "error: ...", "error": {"code": ..., 
 
 Snapshots and captured profiles live in ``session`` (module level, mirrored to a JSON file under
 ``<Project>/Saved/``), so ``apply_profile`` and ``revert_last`` work across separate MCP calls.
+A real apply or revert also writes the C2 active profile file (see ``active_profile``).
 """
 
 from __future__ import annotations
@@ -15,15 +16,19 @@ from __future__ import annotations
 import json
 from collections.abc import Callable
 from dataclasses import asdict, is_dataclass
+from datetime import datetime
 from typing import Any
 
 from . import adapter
-from .core.profile import Profile, load_json, profile_from_dict
+from .active_profile import INITIAL, record_active, skipped_outcome
+from .core.profile import Profile, load_json, profile_from_dict, resolve_profile
 from .errors import CODE_INVALID_PROFILE, ProfileError
 from .session import Session, get_session, save_session
 
 MAX_JSON_CHARS = 1_000_000
 SNAPSHOT_NOTE = "snapshot of live editor values"
+SOURCE_APPLY = "ue-render-profiles-toolset apply_profile"
+SOURCE_REVERT = "ue-render-profiles-toolset revert_last"
 
 
 def _plain(value: Any) -> Any:
@@ -114,26 +119,65 @@ def diff_profiles(ue: Any, left: str, right: str = adapter.CURRENT) -> str:
     return _run(lambda: adapter.diff_profiles(ue, left, right, _registry(ue, get_session(ue))))
 
 
-def apply_profile(ue: Any, name: str, dry_run: bool = True) -> str:
-    """Apply a profile with whitelisted console commands (dry run by default)."""
+def apply_profile(
+    ue: Any,
+    name: str,
+    dry_run: bool = True,
+    now: Callable[[], datetime] | None = None,
+) -> str:
+    """Apply a profile with whitelisted console commands (dry run by default).
+
+    After a real apply without mismatches, the active profile file is written with the values
+    read back from the engine; a dry run, a failure or a mismatch never claims the profile.
+    """
 
     def call() -> Any:
         state = get_session(ue)
-        result = adapter.apply_profile(ue, name, dry_run, _registry(ue, state), state.store)
+        registry = _registry(ue, state)
+        result = adapter.apply_profile(ue, name, dry_run, registry, state.store)
         persisted = None if dry_run else save_session(state)
-        return _with_state(result, state, persisted)
+        data = _with_state(result, state, persisted)
+        if dry_run:
+            return data
+        if result.mismatched:
+            reason = f"active profile file not written: {len(result.mismatched)} mismatched"
+            data["active_profile"] = skipped_outcome(name, reason)
+        else:
+            names = sorted(resolve_profile(name, registry).cvars)
+            data["active_profile"] = record_active(ue, name, names, SOURCE_APPLY, now)
+        return data
 
     return _run(call)
 
 
-def revert_last(ue: Any, dry_run: bool = True) -> str:
-    """Restore the values recorded before the last real apply (dry run by default)."""
+def revert_last(ue: Any, dry_run: bool = True, now: Callable[[], datetime] | None = None) -> str:
+    """Restore the values recorded before the last real apply (dry run by default).
+
+    A real revert rewrites the active profile file with the values read back; the name is the
+    profile of the next snapshot, or ``initial`` when the initial state is restored.
+    """
 
     def call() -> Any:
         state = get_session(ue)
+        touched = tuple(sorted(state.store.peek().values))
         result = adapter.revert_last(ue, dry_run, state.store)
         persisted = None if dry_run else save_session(state)
-        return _with_state(result, state, persisted)
+        data = _with_state(result, state, persisted)
+        if dry_run:
+            return data
+        if result.mismatched:
+            reason = f"active profile file not written: {len(result.mismatched)} mismatched"
+            data["active_profile"] = skipped_outcome("unknown", reason)
+            return data
+        try:
+            active = state.store.peek().profile
+        except ProfileError:
+            active = INITIAL
+        outcome = record_active(ue, active, touched, SOURCE_REVERT, now)
+        data["active_profile"] = outcome
+        if outcome["initial"]:
+            data["summary"] = f"{data['summary']}; active profile is initial"
+        return data
 
     return _run(call)
 
