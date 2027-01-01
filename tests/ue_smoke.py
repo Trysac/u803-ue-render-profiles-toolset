@@ -4,7 +4,7 @@ Output Log > Cmd > Python:  py "<repo>/tests/ue_smoke.py"
 It writes ``<Project>/Saved/Smoke/u803-ue-render-profiles-toolset.json`` with one entry per step and
 an evidence copy ``evidence-<repo>-<date>.json`` (repo, commit, engine, date, passed, total, steps)
 with every local path removed. The first step, "registry", confirms in the Unreal Toolset Registry
-that the four toolsets and the seven RenderProfilesToolset functions are registered.
+that the four toolsets and the seven RenderProfileTools functions are registered.
 It changes CVars of the running editor only between "apply real" and "revert real" and checks that
 every whitelisted CVar is back to its starting value. It writes no Config file (the ini export is a
 dry run) and it never deletes anything. The session file under
@@ -25,9 +25,9 @@ PROFILE = "lumen-lite-6gb"
 LEVELS = {"Low": "lumen-lite-6gb", "Medium": "balanced", "High": "trailer-max"}
 
 REQUIRED_TOOLSETS = {
-    "AssetIntakeToolset": (),
-    "CaptureToolset": (),
-    "RenderProfilesToolset": (
+    "AssetIntakeTools": (),
+    "CaptureTools": (),
+    "RenderProfileTools": (
         "list_profiles",
         "describe_profile",
         "snapshot_current",
@@ -36,7 +36,7 @@ REQUIRED_TOOLSETS = {
         "revert_last",
         "export_scalability_ini",
     ),
-    "PerfProbeToolset": (),
+    "PerfProbeTools": (),
 }
 
 _HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -89,7 +89,7 @@ def check_registry(unreal_mod):
     if missing:
         return _registry_failure("missing: " + ", ".join(missing), missing)
     return {
-        "summary": "all four toolsets and the seven RenderProfilesToolset functions registered",
+        "summary": "all four toolsets and the seven RenderProfileTools functions registered",
         "toolsets": sorted(REQUIRED_TOOLSETS),
     }
 

@@ -5,8 +5,8 @@ The maintainer copies this text into `README.md`, `llms.txt` and `AGENTS.md`, wh
 ## README.md (section Status)
 
 Not tested inside Unreal yet. `tests/ue_smoke.py` is the in-editor smoke test. Its first step, `registry`,
-checks that `AssetIntakeToolset`, `CaptureToolset`, `RenderProfilesToolset` and `PerfProbeToolset` are registered
-in the Toolset Registry and that `RenderProfilesToolset` has `list_profiles`, `describe_profile`,
+checks that `AssetIntakeTools`, `CaptureTools`, `RenderProfileTools` and `PerfProbeTools` are registered
+in the Toolset Registry and that `RenderProfileTools` has `list_profiles`, `describe_profile`,
 `snapshot_current`, `diff_profiles`, `apply_profile`, `revert_last` and `export_scalability_ini`. It also saves
 `Saved/Smoke/evidence-<repo>-<date>.json`; once a person copies such a file into `evidence/`, this section must state
 its engine version, its date and what was not tested.

@@ -10,7 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Write the C2 `active-render-profile.v1` file (`Saved/RenderProfiles/active_profile.json`) atomically after a real `apply_profile` or `revert_last`, with read-back values and a `values_sha256` hash.
-- Smoke test: new first step `registry` checks the four toolsets and the seven RenderProfilesToolset functions in the Unreal Toolset Registry, saves a path-free `evidence-*.json`, and a docs test ties engine claims to the files in `evidence/`.
+- Smoke test: new first step `registry` checks the four toolsets and the seven RenderProfileTools functions in the Unreal Toolset Registry, saves a path-free `evidence-*.json`, and a docs test ties engine claims to the files in `evidence/`.
 
 
 ## [0.2.0] - 2026-11-08
